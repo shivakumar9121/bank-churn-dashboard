@@ -130,7 +130,11 @@ if page == "Overview":
         "accuracy": "Accuracy", "precision": "Precision",
         "recall": "Recall", "f1": "F1-Score", "roc_auc": "ROC-AUC"
     })
-    st.dataframe(comp_df.style.format("{:.3f}").highlight_max(axis=0, color="#d4f4dd"))
+    st.dataframe(
+        comp_df.style.format("{:.3f}").highlight_max(
+            axis=0, props="background-color: #115e59; color: #ffffff;"
+        )
+    )
 
     st.subheader("Confusion matrix - best model")
     cm = np.array(metrics["confusion_matrix"])
